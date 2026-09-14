@@ -1,0 +1,968 @@
+<!-- ========================================================= -->
+<!-- NAOMI TALK GLOBAL HEADER -->
+<!-- ========================================================= -->
+
+<header style="
+    width:100%;
+    background:#ffffff;
+    border-bottom:1px solid #f1e4e8;
+    position:relative;
+    z-index:1000;
+">
+
+    <nav style="
+        max-width:1200px;
+        height:78px;
+        margin:0 auto;
+        padding:0 30px;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        gap:45px;
+        box-sizing:border-box;
+    ">
+
+        <!-- HOME -->
+        <a href="index.html" class="nav-link" data-page="index" style="
+                position:relative;
+                text-decoration:none;
+                color:#123f39;
+                font-family:'Montserrat',sans-serif;
+                font-size:19px;
+                font-weight:600;
+                padding:10px 4px;
+                transition:all 0.3s ease;
+           ">
+            Home
+        </a>
+
+
+        <!-- ABOUT -->
+        <a href="about.html" class="nav-link" data-page="about" style="
+                position:relative;
+                text-decoration:none;
+                color:#123f39;
+                font-family:'Montserrat',sans-serif;
+                font-size:19px;
+                font-weight:600;
+                padding:10px 4px;
+                transition:all 0.3s ease;
+           ">
+            About
+        </a>
+
+
+        <!-- PROGRAMS -->
+        <a href="programs.html" class="nav-link" data-page="programs" style="
+                position:relative;
+                text-decoration:none;
+                color:#123f39;
+                font-family:'Montserrat',sans-serif;
+                font-size:19px;
+                font-weight:600;
+                padding:10px 4px;
+                transition:all 0.3s ease;
+           ">
+            Programs
+        </a>
+
+
+        <!-- PODCAST -->
+        <a href="podcast.html" class="nav-link" data-page="podcast" style="
+                position:relative;
+                text-decoration:none;
+                color:#123f39;
+                font-family:'Montserrat',sans-serif;
+                font-size:19px;
+                font-weight:600;
+                padding:10px 4px;
+                transition:all 0.3s ease;
+           ">
+            Podcast
+        </a>
+
+
+        <!-- CONTACTS -->
+        <a href="contacts.html" class="nav-link" data-page="contacts" style="
+                position:relative;
+                text-decoration:none;
+                color:#123f39;
+                font-family:'Montserrat',sans-serif;
+                font-size:19px;
+                font-weight:600;
+                padding:10px 4px;
+                transition:all 0.3s ease;
+           ">
+            Contacts
+        </a>
+
+    </nav>
+
+</header>
+
+
+<!-- ========================================================= -->
+<!-- HEADER ANIMATION + ACTIVE PAGE -->
+<!-- ========================================================= -->
+
+<style>
+    /* --------------------------------------------- */
+    /* HOVER EFFECT */
+    /* --------------------------------------------- */
+
+    .nav-link:hover {
+        color: #ef5d8c !important;
+        transform: translateY(-2px);
+    }
+
+
+    /* --------------------------------------------- */
+    /* ACTIVE PAGE */
+    /* --------------------------------------------- */
+
+    .nav-link.active {
+        color: #ef5d8c !important;
+    }
+
+
+    /* --------------------------------------------- */
+    /* ACTIVE PAGE UNDERLINE */
+    /* --------------------------------------------- */
+
+    .nav-link::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        bottom: 2px;
+        width: 0;
+        height: 3px;
+        background: #ef5d8c;
+        border-radius: 10px;
+        transform: translateX(-50%);
+        transition: width 0.3s ease;
+    }
+
+
+    .nav-link.active::after {
+        width: 100%;
+    }
+
+
+    /* --------------------------------------------- */
+    /* SOFT ACTIVE BACKGROUND */
+    /* --------------------------------------------- */
+
+    .nav-link.active {
+        background: #fff1f5;
+        border-radius: 20px;
+        padding-left: 13px !important;
+        padding-right: 13px !important;
+    }
+
+
+    /* --------------------------------------------- */
+    /* MOBILE */
+    /* --------------------------------------------- */
+
+    @media (max-width:700px) {
+
+        nav {
+            height: auto !important;
+            min-height: 70px;
+            gap: 18px !important;
+            padding: 10px 12px !important;
+            flex-wrap: wrap;
+        }
+
+        .nav-link {
+            font-size: 14px !important;
+            padding: 7px 4px !important;
+        }
+
+        .nav-link.active {
+            padding-left: 9px !important;
+            padding-right: 9px !important;
+        }
+
+    }
+</style>
+
+
+<!-- ========================================================= -->
+<!-- AUTOMATIC ACTIVE PAGE DETECTION -->
+<!-- ========================================================= -->
+
+<script>
+
+    const currentPage =
+        window.location.pathname
+            .split("/")
+            .pop()
+            .replace(".html", "")
+            .toLowerCase();
+
+    document.querySelectorAll(".nav-link").forEach(function (link) {
+
+        const page = link.getAttribute("data-page");
+
+        if (
+            currentPage === page ||
+            (currentPage === "" && page === "index")
+        ) {
+            link.classList.add("active");
+        }
+
+    });
+
+</script>
+<!-- ========================================= -->
+<!-- PODCAST PAGE STYLES -->
+<!-- ========================================= -->
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    .podcast-page {
+        width: 100%;
+        overflow: hidden;
+        font-family: Arial, sans-serif;
+    }
+
+    /* ========================================= */
+    /* HERO */
+    /* ========================================= */
+
+    .podcast-hero {
+        min-height: 600px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 70px 8%;
+        background: linear-gradient(135deg,
+                #fff7fa 0%,
+                #fdf2f7 45%,
+                #f1faf4 100%);
+        gap: 60px;
+    }
+
+    .podcast-hero-text {
+        flex: 1;
+        max-width: 560px;
+    }
+
+    .podcast-label {
+        color: #d72b83;
+        font-size: 17px;
+        font-weight: bold;
+        letter-spacing: 2px;
+        margin-bottom: 15px;
+    }
+
+    .podcast-hero h1 {
+        color: #64245f;
+        font-size: 55px;
+        line-height: 1.1;
+        margin: 0 0 25px 0;
+        font-family: Georgia, serif;
+    }
+
+    .hero-line {
+        width: 65px;
+        height: 4px;
+        background-color: #f277a8;
+        border-radius: 10px;
+        margin-bottom: 25px;
+    }
+
+    .podcast-hero-description {
+        color: #4d4d4d;
+        font-size: 18px;
+        line-height: 1.8;
+        margin-bottom: 30px;
+    }
+
+    .podcast-main-button {
+        display: inline-block;
+        padding: 15px 30px;
+        background: linear-gradient(135deg, #8e347e, #d72b83);
+        color: white;
+        text-decoration: none;
+        border-radius: 30px;
+        font-size: 16px;
+        font-weight: bold;
+        box-shadow: 0 5px 15px rgba(142, 52, 126, 0.25);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .podcast-main-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(142, 52, 126, 0.3);
+    }
+
+    .podcast-hero-image {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .podcast-hero-image img {
+        width: 100%;
+        max-width: 650px;
+        height: auto;
+        border-radius: 30px;
+        box-shadow: 0 15px 40px rgba(90, 40, 80, 0.15);
+        display: block;
+    }
+
+
+    /* ========================================= */
+    /* EPISODES SECTION */
+    /* ========================================= */
+
+    .episodes-section {
+        padding: 80px 6%;
+        background-color: #ffffff;
+    }
+
+    .episodes-heading {
+        text-align: center;
+        margin-bottom: 55px;
+    }
+
+    .episodes-heading .small-title {
+        color: #d72b83;
+        font-size: 15px;
+        font-weight: bold;
+        letter-spacing: 2px;
+        margin-bottom: 10px;
+    }
+
+    .episodes-heading h2 {
+        color: #64245f;
+        font-size: 42px;
+        margin: 10px 0;
+        font-family: Georgia, serif;
+        line-height: 1.2;
+    }
+
+    .episodes-heading p {
+        color: #666;
+        font-size: 17px;
+        margin: 0;
+    }
+
+
+    /* ========================================= */
+    /* THREE CARDS */
+    /* ========================================= */
+
+    .episode-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 28px;
+        align-items: start;
+        max-width: 1450px;
+        margin: 0 auto;
+    }
+
+    .episode-card {
+        width: 100%;
+        padding: 30px;
+        border-radius: 28px;
+        box-shadow: 0 12px 30px rgba(100, 36, 95, 0.07);
+        border: 1px solid;
+    }
+
+    .testimonies-card {
+        background: linear-gradient(145deg, #fff8fb, #fff3f8);
+        border-color: #f4d8e5;
+    }
+
+    .marriage-card {
+        background: linear-gradient(145deg, #f7fcf8, #eef8f1);
+        border-color: #d6ebdd;
+        box-shadow: 0 12px 30px rgba(40, 100, 70, 0.07);
+    }
+
+    .purpose-card {
+        background: linear-gradient(145deg, #fff8fb, #fff2f7);
+        border-color: #f4cddd;
+    }
+
+
+    /* ========================================= */
+    /* CARD HEADINGS */
+    /* ========================================= */
+
+    .episode-card h3 {
+        color: #64245f;
+        font-size: 30px;
+        line-height: 1.2;
+        margin: 0 0 25px 0;
+        font-family: Georgia, serif;
+    }
+
+    .card-title-line {
+        width: 45px;
+        height: 3px;
+        border-radius: 10px;
+        margin: -15px 0 25px 0;
+    }
+
+    .pink-line {
+        background: #d72b83;
+    }
+
+    .green-line {
+        background: #23833a;
+    }
+
+
+    /* ========================================= */
+    /* VIDEOS */
+    /* ========================================= */
+
+    .video-wrapper {
+        position: relative;
+        width: 103%;
+        margin-left: -1.5%;
+        padding-bottom: 56.25%;
+        height: 0;
+        overflow: hidden;
+        border-radius: 20px;
+        margin-bottom: 25px;
+    }
+
+    .video-wrapper iframe {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+    }
+
+
+    /* ========================================= */
+    /* CARD TEXT */
+    /* ========================================= */
+
+    .episode-description {
+        color: #555555;
+        font-size: 17px;
+        line-height: 1.7;
+        margin: 0 0 25px 0;
+    }
+
+
+    /* ========================================= */
+    /* CARD BUTTONS */
+    /* ========================================= */
+
+    .episode-button {
+        display: inline-block;
+        padding: 13px 20px;
+        border-radius: 25px;
+        text-decoration: none;
+        font-size: 16px;
+        font-weight: bold;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .episode-button:hover {
+        transform: translateY(-2px);
+    }
+
+    .pink-button {
+        background: linear-gradient(135deg, #c91c75, #d72b83);
+        color: white;
+        box-shadow: 0 5px 15px rgba(215, 43, 131, 0.2);
+    }
+
+    .green-button {
+        background: linear-gradient(135deg, #218239, #2c9a48);
+        color: white;
+        box-shadow: 0 5px 15px rgba(35, 131, 58, 0.2);
+    }
+
+
+    /* ========================================= */
+    /* ABOUT SECTION */
+    /* ========================================= */
+
+    .about-podcast {
+        padding: 80px 8%;
+        background: linear-gradient(135deg, #fff5f9, #f3faf5);
+    }
+
+    .about-content {
+        max-width: 850px;
+        margin: auto;
+        text-align: center;
+    }
+
+    .about-label {
+        color: #d72b83;
+        font-size: 15px;
+        font-weight: bold;
+        letter-spacing: 2px;
+        margin-bottom: 10px;
+    }
+
+    .about-content h2 {
+        color: #64245f;
+        font-size: 38px;
+        font-family: Georgia, serif;
+        line-height: 1.2;
+        margin-bottom: 25px;
+    }
+
+    .about-content p {
+        color: #555;
+        font-size: 18px;
+        line-height: 1.8;
+    }
+
+    .about-quote {
+        color: #64245f !important;
+        font-size: 24px !important;
+        font-family: Georgia, serif;
+        font-style: italic;
+        margin-top: 30px;
+    }
+
+
+    /* ========================================= */
+    /* TABLET */
+    /* ========================================= */
+
+    @media (max-width: 1000px) {
+
+        .podcast-hero {
+            padding: 60px 5%;
+            gap: 35px;
+        }
+
+        .podcast-hero h1 {
+            font-size: 45px;
+        }
+
+        .episodes-section {
+            padding: 70px 4%;
+        }
+
+        .episode-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .purpose-card {
+            grid-column: 1 / -1;
+            max-width: 50%;
+            margin: 0 auto;
+        }
+    }
+
+
+    /* ========================================= */
+    /* MOBILE */
+    /* ========================================= */
+
+    @media (max-width: 700px) {
+
+        .podcast-hero {
+            min-height: auto;
+            flex-direction: column;
+            padding: 55px 6%;
+            text-align: center;
+        }
+
+        .podcast-hero-text {
+            max-width: 100%;
+        }
+
+        .podcast-hero h1 {
+            font-size: 40px;
+        }
+
+        .hero-line {
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .podcast-hero-description {
+            font-size: 16px;
+        }
+
+        .podcast-hero-image {
+            width: 100%;
+        }
+
+        .podcast-hero-image img {
+            max-width: 500px;
+        }
+
+        .episodes-section {
+            padding: 60px 5%;
+        }
+
+        .episodes-heading {
+            margin-bottom: 40px;
+        }
+
+        .episodes-heading h2 {
+            font-size: 34px;
+        }
+
+        .episodes-heading p {
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        .episode-grid {
+            grid-template-columns: 1fr;
+            gap: 25px;
+        }
+
+        .purpose-card {
+            grid-column: auto;
+            max-width: 100%;
+        }
+
+        .episode-card {
+            padding: 25px;
+        }
+
+        .episode-card h3 {
+            font-size: 28px;
+        }
+
+        .about-podcast {
+            padding: 60px 6%;
+        }
+
+        .about-content h2 {
+            font-size: 32px;
+        }
+
+        .about-content p {
+            font-size: 16px;
+        }
+    }
+</style>
+
+
+<div class="podcast-page">
+
+
+    <!-- ========================================= -->
+    <!-- PODCAST HERO SECTION -->
+    <!-- ========================================= -->
+
+    <section class="podcast-hero">
+
+        <!-- LEFT SIDE -->
+        <div class="podcast-hero-text">
+
+            <p class="podcast-label">
+                NAOMI TALK PODCAST
+            </p>
+
+            <h1>
+                Real Conversations.<br>
+                Real Impact.
+            </h1>
+
+            <div class="hero-line"></div>
+
+            <p class="podcast-hero-description">
+                A safe space for women to be heard, encouraged and equipped.
+                Through honest conversations, faith-filled stories and practical
+                wisdom, we explore what it means to grow in faith, purpose and
+                community.
+            </p>
+
+            <a href="#episodes" class="podcast-main-button">
+                🎧 Listen Now
+            </a>
+
+        </div>
+
+
+        <!-- RIGHT SIDE -->
+        <div class="podcast-hero-image">
+
+            <img src="images/podcast-mic.png" alt="Naomi Talk Global Podcast">
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ========================================= -->
+    <!-- LATEST EPISODES -->
+    <!-- ========================================= -->
+
+    <section id="episodes" class="episodes-section">
+
+        <!-- SECTION HEADING -->
+        <div class="episodes-heading">
+
+            <p class="small-title">
+                EXPLORE OUR CONVERSATIONS
+            </p>
+
+            <h2>
+                Tune In & Be Inspired
+            </h2>
+
+            <p>
+                Listen to conversations designed to encourage, inspire and empower.
+            </p>
+
+        </div>
+
+
+        <!-- ========================================= -->
+        <!-- THREE EPISODE CARDS -->
+        <!-- ========================================= -->
+
+        <div class="episode-grid">
+
+
+            <!-- ===================================== -->
+            <!-- TESTIMONIES -->
+            <!-- ===================================== -->
+
+            <article class="episode-card testimonies-card">
+
+                <h3>
+                    Testimonies
+                </h3>
+
+                <div class="card-title-line pink-line"></div>
+
+
+                <!-- VIDEO -->
+                <div class="video-wrapper">
+                    <div class="custom-youtube">
+                        <a href="https://www.youtube.com/watch?v=aKMuD8mr4fk" target="_blank"
+                            aria-label="Watch Testimonies video">
+                            <img src="https://img.youtube.com/vi/aKMuD8mr4fk/maxresdefault.jpg" alt="Testimonies video">
+
+                            <span class="custom-play">
+                                ▶
+                            </span>
+                        </a>
+                    </div>
+                    .custom-youtube {
+                    position: relative;
+                    width: 100%;
+                    overflow: hidden;
+                    border-radius: 20px;
+                    margin-bottom: 25px;
+                    }
+
+                    .custom-youtube a {
+                    display: block;
+                    position: relative;
+                    width: 100%;
+                    }
+
+                    .custom-youtube img {
+                    display: block;
+                    width: 100%;
+                    height: auto;
+                    border-radius: 20px;
+                    }
+
+                    .custom-play {
+                    position: absolute;
+                    top: 50%;
+                    left: 50%;
+                    transform: translate(-50%, -50%);
+
+                    width: 82px;
+                    height: 58px;
+
+                    background: #ff0033;
+                    color: white;
+
+                    border-radius: 16px;
+
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+
+                    font-size: 30px;
+                    padding-left: 4px;
+
+                    transition: transform 0.2s ease;
+                    }
+
+                    .custom-youtube a:hover .custom-play {
+                    transform: translate(-50%, -50%) scale(1.08);
+                    }
+                    <iframe src="https://www.youtube.com/embed/aKMuD8mr4fk?si=c1GvWru9j1BeWNEk"
+                        title="Naomi Talk Global Testimony"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
+                    </iframe>
+
+                </div>
+
+
+                <!-- DESCRIPTION -->
+                <p class="episode-description">
+                    Real stories of faith, transformation, breakthrough and God's
+                    faithfulness.
+                </p>
+
+
+                <!-- BUTTON -->
+                <a href="#" class="episode-button pink-button">
+                    🎧 Listen Now
+                </a>
+
+            </article>
+
+
+
+            <!-- ===================================== -->
+            <!-- MARRIAGE & FAMILY -->
+            <!-- ===================================== -->
+
+            <article class="episode-card marriage-card">
+
+                <h3>
+                    Marriage & Family
+                </h3>
+
+                <div class="card-title-line green-line"></div>
+
+
+                <!-- VIDEO 1 -->
+                <div class="video-wrapper">
+
+                    <iframe src="https://www.youtube.com/embed/CLMjq6KEm5c?si=49tf5DXSYrMZR4fc"
+                        title="Naomi Talk Global Marriage and Family"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
+                    </iframe>
+
+                </div>
+
+
+                <!-- VIDEO 2 -->
+                <div class="video-wrapper">
+
+                    <iframe src="https://www.youtube.com/embed/9QqtHgtGxfw?si=vMMTXF84ITzorc7P"
+                        title="Naomi Talk Global Marriage and Family"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
+                    </iframe>
+
+                </div>
+
+
+                <!-- DESCRIPTION -->
+                <p class="episode-description">
+                    Honest conversations about marriage, parenting, relationships,
+                    and building strong, healthy and Christ-centered
+                    families.
+                </p>
+
+
+                <!-- BUTTON -->
+                <a href="https://www.youtube.com/watch?v=xK5p-Qjgt1k" target="_blank"
+                    class="episode-button green-button">
+                    ▶ Watch on YouTube
+                </a>
+
+            </article>
+
+
+
+            <!-- ===================================== -->
+            <!-- PURPOSEFUL LIVING -->
+            <!-- ===================================== -->
+
+            <article class="episode-card purpose-card">
+
+                <h3>
+                    Purposeful Living
+                </h3>
+
+                <div class="card-title-line pink-line"></div>
+
+
+                <!-- VIDEO -->
+                <div class="video-wrapper">
+
+                    <iframe src="https://www.youtube.com/embed/AzOApoQgEtQ?si=3QYCceJqeDPXEiRa"
+                        title="Naomi Talk Global - Purposeful Living"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
+                    </iframe>
+
+                </div>
+
+
+                <!-- DESCRIPTION -->
+                <p class="episode-description">
+                    Discover what it means to walk in your
+                    God-given purpose and make an impact through every season of life.
+                </p>
+
+
+                <!-- BUTTON -->
+                <a href="https://www.youtube.com/watch?v=AzOApoQgEtQ" target="_blank"
+                    class="episode-button pink-button">
+                    ▶ Watch on YouTube
+                </a>
+
+            </article>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ========================================= -->
+    <!-- ABOUT THE PODCAST -->
+    <!-- ========================================= -->
+
+    <section class="about-podcast">
+
+        <div class="about-content">
+
+            <p class="about-label">
+                ABOUT THE PODCAST
+            </p>
+
+            <h2>
+                A Space for Honest Conversations
+            </h2>
+
+            <p>
+                Naomi Talk Podcast is an extension of our mission to empower
+                women across every season. Through honest conversations,
+                biblical wisdom and real-life stories, we aim to inspire
+                transformation and build a global community of women who
+                support, grow and rise together.
+            </p>
+
+            <p class="about-quote">
+                "Your voice matters. Your story inspires."
+            </p>
+
+        </div>
+
+    </section>
+
+</div>

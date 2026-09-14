@@ -1,0 +1,1014 @@
+<!-- ========================================================= -->
+<!-- NAOMI TALK GLOBAL HEADER -->
+<!-- ========================================================= -->
+
+<header style="
+    width:100%;
+    background:#ffffff;
+    border-bottom:1px solid #f1e4e8;
+    position:relative;
+    z-index:1000;
+">
+
+    <nav style="
+        max-width:1200px;
+        height:78px;
+        margin:0 auto;
+        padding:0 30px;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        gap:45px;
+        box-sizing:border-box;
+    ">
+
+        <!-- HOME -->
+        <a href="index.html" class="nav-link" data-page="index" style="
+                position:relative;
+                text-decoration:none;
+                color:#123f39;
+                font-family:'Montserrat',sans-serif;
+                font-size:19px;
+                font-weight:600;
+                padding:10px 4px;
+                transition:all 0.3s ease;
+           ">
+            Home
+        </a>
+
+
+        <!-- ABOUT -->
+        <a href="about.html" class="nav-link" data-page="about" style="
+                position:relative;
+                text-decoration:none;
+                color:#123f39;
+                font-family:'Montserrat',sans-serif;
+                font-size:19px;
+                font-weight:600;
+                padding:10px 4px;
+                transition:all 0.3s ease;
+           ">
+            About
+        </a>
+
+
+        <!-- PROGRAMS -->
+        <a href="programs.html" class="nav-link" data-page="programs" style="
+                position:relative;
+                text-decoration:none;
+                color:#123f39;
+                font-family:'Montserrat',sans-serif;
+                font-size:19px;
+                font-weight:600;
+                padding:10px 4px;
+                transition:all 0.3s ease;
+           ">
+            Programs
+        </a>
+
+
+        <!-- PODCAST -->
+        <a href="podcast.html" class="nav-link" data-page="podcast" style="
+                position:relative;
+                text-decoration:none;
+                color:#123f39;
+                font-family:'Montserrat',sans-serif;
+                font-size:19px;
+                font-weight:600;
+                padding:10px 4px;
+                transition:all 0.3s ease;
+           ">
+            Podcast
+        </a>
+
+
+        <!-- CONTACTS -->
+        <a href="contacts.html" class="nav-link" data-page="contacts" style="
+                position:relative;
+                text-decoration:none;
+                color:#123f39;
+                font-family:'Montserrat',sans-serif;
+                font-size:19px;
+                font-weight:600;
+                padding:10px 4px;
+                transition:all 0.3s ease;
+           ">
+            Contacts
+        </a>
+
+    </nav>
+
+</header>
+
+
+<!-- ========================================================= -->
+<!-- HEADER ANIMATION + ACTIVE PAGE -->
+<!-- ========================================================= -->
+
+<style>
+    /* --------------------------------------------- */
+    /* HOVER EFFECT */
+    /* --------------------------------------------- */
+
+    .nav-link:hover {
+        color: #ef5d8c !important;
+        transform: translateY(-2px);
+    }
+
+
+    /* --------------------------------------------- */
+    /* ACTIVE PAGE */
+    /* --------------------------------------------- */
+
+    .nav-link.active {
+        color: #ef5d8c !important;
+    }
+
+
+    /* --------------------------------------------- */
+    /* ACTIVE PAGE UNDERLINE */
+    /* --------------------------------------------- */
+
+    .nav-link::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        bottom: 2px;
+        width: 0;
+        height: 3px;
+        background: #ef5d8c;
+        border-radius: 10px;
+        transform: translateX(-50%);
+        transition: width 0.3s ease;
+    }
+
+
+    .nav-link.active::after {
+        width: 100%;
+    }
+
+
+    /* --------------------------------------------- */
+    /* SOFT ACTIVE BACKGROUND */
+    /* --------------------------------------------- */
+
+    .nav-link.active {
+        background: #fff1f5;
+        border-radius: 20px;
+        padding-left: 13px !important;
+        padding-right: 13px !important;
+    }
+
+
+    /* --------------------------------------------- */
+    /* MOBILE */
+    /* --------------------------------------------- */
+
+    @media (max-width:700px) {
+
+        nav {
+            height: auto !important;
+            min-height: 70px;
+            gap: 18px !important;
+            padding: 10px 12px !important;
+            flex-wrap: wrap;
+        }
+
+        .nav-link {
+            font-size: 14px !important;
+            padding: 7px 4px !important;
+        }
+
+        .nav-link.active {
+            padding-left: 9px !important;
+            padding-right: 9px !important;
+        }
+
+    }
+</style>
+
+
+<!-- ========================================================= -->
+<!-- AUTOMATIC ACTIVE PAGE DETECTION -->
+<!-- ========================================================= -->
+
+<script>
+
+    const currentPage =
+        window.location.pathname
+            .split("/")
+            .pop()
+            .replace(".html", "")
+            .toLowerCase();
+
+    document.querySelectorAll(".nav-link").forEach(function (link) {
+
+        const page = link.getAttribute("data-page");
+
+        if (
+            currentPage === page ||
+            (currentPage === "" && page === "index")
+        ) {
+            link.classList.add("active");
+        }
+
+    });
+
+</script>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contact Us | Naomi Talk Global</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+</head>
+
+
+<body style="
+    margin:0;
+    padding:0;
+    background:#fff9fb;
+    color:#555;
+    font-family:'Montserrat', sans-serif;
+">
+
+
+    <!-- ========================================================= -->
+    <!-- CONTACT PAGE -->
+    <!-- ========================================================= -->
+
+    <section style="
+    padding:80px 20px;
+    background:
+        radial-gradient(circle at top left, rgba(247,140,169,0.15), transparent 35%),
+        radial-gradient(circle at bottom right, rgba(91,140,82,0.12), transparent 35%),
+        #fff9fb;
+">
+
+
+        <!-- ===================================================== -->
+        <!-- HERO -->
+        <!-- ===================================================== -->
+
+        <div style="
+        max-width:900px;
+        margin:0 auto 65px;
+        text-align:center;
+    ">
+
+            <div style="
+            font-size:15px;
+            font-weight:600;
+            letter-spacing:3px;
+            text-transform:uppercase;
+            color:#ef5d8c;
+            margin-bottom:15px;
+        ">
+                Get In Touch
+            </div>
+
+
+            <h1 style="
+            margin:0 0 20px;
+            font-family:'Playfair Display', serif;
+            font-size:58px;
+            line-height:1.15;
+            color:#5b8c52;
+        ">
+                We'd Love to Hear From You
+            </h1>
+
+
+            <div style="
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            gap:12px;
+            margin:0 auto 25px;
+        ">
+
+                <div style="
+                width:70px;
+                height:3px;
+                background:#ef5d8c;
+                border-radius:10px;
+            "></div>
+
+                <span style="
+                color:#ef5d8c;
+                font-size:20px;
+            ">
+                    ♥
+                </span>
+
+                <div style="
+                width:70px;
+                height:3px;
+                background:#ef5d8c;
+                border-radius:10px;
+            "></div>
+
+            </div>
+
+
+            <p style="
+            max-width:700px;
+            margin:0 auto;
+            font-family:'Georgia', serif;
+            font-size:19px;
+            line-height:1.8;
+            color:#666;
+        ">
+                Have a question, want to collaborate, invite Elizabeth to speak,
+                or simply want to start a conversation? We would love to hear from you.
+            </p>
+
+        </div>
+
+
+
+        <!-- ===================================================== -->
+        <!-- CONTACT INFORMATION + FORM -->
+        <!-- ===================================================== -->
+
+        <div style="
+        max-width:1150px;
+        margin:0 auto;
+        display:flex;
+        align-items:stretch;
+        justify-content:center;
+        gap:35px;
+        flex-wrap:wrap;
+    ">
+
+
+            <!-- ================================================= -->
+            <!-- LEFT: CONTACT INFORMATION -->
+            <!-- ================================================= -->
+
+            <div style="
+            flex:1;
+            min-width:300px;
+            max-width:500px;
+            background:white;
+            padding:40px;
+            border-radius:25px;
+            box-shadow:0 12px 35px rgba(0,0,0,0.08);
+        ">
+
+
+                <div style="
+                font-size:14px;
+                font-weight:600;
+                letter-spacing:2px;
+                text-transform:uppercase;
+                color:#ef5d8c;
+                margin-bottom:10px;
+            ">
+                    Contact Details
+                </div>
+
+
+                <h2 style="
+                margin:0 0 30px;
+                font-family:'Playfair Display', serif;
+                font-size:36px;
+                color:#5b8c52;
+            ">
+                    Let's Connect
+                </h2>
+
+
+
+                <!-- EMAIL -->
+
+                <div style="
+                display:flex;
+                align-items:center;
+                gap:18px;
+                padding:18px 0;
+                border-bottom:1px solid #f3e1e7;
+            ">
+
+                    <div style="
+                    width:50px;
+                    height:50px;
+                    min-width:50px;
+                    border-radius:50%;
+                    background:#fde4ec;
+                    display:flex;
+                    align-items:center;
+                    justify-content:center;
+                    font-size:22px;
+                ">
+                        ✉
+                    </div>
+
+
+                    <div>
+
+                        <div style="
+                        font-size:13px;
+                        font-weight:600;
+                        letter-spacing:1px;
+                        text-transform:uppercase;
+                        color:#ef5d8c;
+                        margin-bottom:5px;
+                    ">
+                            Email
+                        </div>
+
+                        <a href="mailto:thenaomitalkglobal@gmail.com" style="
+                        color:#555;
+                        text-decoration:none;
+                        font-size:16px;
+                        word-break:break-word;
+                    ">
+                            thenaomitalkglobal@gmail.com
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- PHONE -->
+
+                <div style="
+                display:flex;
+                align-items:center;
+                gap:18px;
+                padding:18px 0;
+                border-bottom:1px solid #f3e1e7;
+            ">
+
+                    <div style="
+                    width:50px;
+                    height:50px;
+                    min-width:50px;
+                    border-radius:50%;
+                    background:#e8f1e5;
+                    display:flex;
+                    align-items:center;
+                    justify-content:center;
+                    font-size:22px;
+                ">
+                        ☎
+                    </div>
+
+
+                    <div>
+
+                        <div style="
+                        font-size:13px;
+                        font-weight:600;
+                        letter-spacing:1px;
+                        text-transform:uppercase;
+                        color:#5b8c52;
+                        margin-bottom:5px;
+                    ">
+                            Phone
+                        </div>
+
+                        <a href="tel:+254723939988" style="
+                        color:#555;
+                        text-decoration:none;
+                        font-size:16px;
+                    ">
+                            0723 939 988
+                        </a>
+
+                        <div style="
+                        font-size:13px;
+                        color:#888;
+                        margin-top:4px;
+                    ">
+                            Elizabeth Kinyua
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- WHATSAPP -->
+
+                <div style="
+                display:flex;
+                align-items:center;
+                gap:18px;
+                padding:18px 0;
+                border-bottom:1px solid #f3e1e7;
+            ">
+
+                    <div style="
+                    width:50px;
+                    height:50px;
+                    min-width:50px;
+                    border-radius:50%;
+                    background:#e8f1e5;
+                    display:flex;
+                    align-items:center;
+                    justify-content:center;
+                    font-size:22px;
+                ">
+                        💬
+                    </div>
+
+
+                    <div>
+
+                        <div style="
+                        font-size:13px;
+                        font-weight:600;
+                        letter-spacing:1px;
+                        text-transform:uppercase;
+                        color:#5b8c52;
+                        margin-bottom:5px;
+                    ">
+                            WhatsApp
+                        </div>
+
+                        <a href="https://wa.me/254723939988?text=Hello%20Naomi%20Talk%20Global%2C%20I%20would%20like%20to%20get%20in%20touch."
+                            target="_blank" style="
+                        color:#555;
+                        text-decoration:none;
+                        font-size:16px;
+                    ">
+                            Chat with us
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- INSTAGRAM -->
+
+                <div style="
+                display:flex;
+                align-items:center;
+                gap:18px;
+                padding:18px 0;
+                border-bottom:1px solid #f3e1e7;
+            ">
+
+                    <div style="
+                    width:50px;
+                    height:50px;
+                    min-width:50px;
+                    border-radius:50%;
+                    background:#fde4ec;
+                    display:flex;
+                    align-items:center;
+                    justify-content:center;
+                    font-size:22px;
+                ">
+                        ◎
+                    </div>
+
+
+                    <div>
+
+                        <div style="
+                        font-size:13px;
+                        font-weight:600;
+                        letter-spacing:1px;
+                        text-transform:uppercase;
+                        color:#ef5d8c;
+                        margin-bottom:5px;
+                    ">
+                            Instagram
+                        </div>
+
+                        <a href="https://www.instagram.com/the_naomi_talk" target="_blank" style="
+                        color:#555;
+                        text-decoration:none;
+                        font-size:16px;
+                    ">
+                            @the_naomi_talk
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- FACEBOOK -->
+
+                <div style="
+                display:flex;
+                align-items:center;
+                gap:18px;
+                padding:18px 0;
+                border-bottom:1px solid #f3e1e7;
+            ">
+
+                    <div style="
+                    width:50px;
+                    height:50px;
+                    min-width:50px;
+                    border-radius:50%;
+                    background:#e8f1e5;
+                    display:flex;
+                    align-items:center;
+                    justify-content:center;
+                    font-size:22px;
+                ">
+                        f
+                    </div>
+
+
+                    <div>
+
+                        <div style="
+                        font-size:13px;
+                        font-weight:600;
+                        letter-spacing:1px;
+                        text-transform:uppercase;
+                        color:#5b8c52;
+                        margin-bottom:5px;
+                    ">
+                            Facebook
+                        </div>
+
+                        <a href="https://www.facebook.com/share/1NSi739e3Q/" target="_blank" style="
+                        color:#555;
+                        text-decoration:none;
+                        font-size:16px;
+                    ">
+                            Naomi Talk Global
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- YOUTUBE -->
+
+                <div style="
+                display:flex;
+                align-items:center;
+                gap:18px;
+                padding:18px 0;
+            ">
+
+                    <div style="
+                    width:50px;
+                    height:50px;
+                    min-width:50px;
+                    border-radius:50%;
+                    background:#fde4ec;
+                    display:flex;
+                    align-items:center;
+                    justify-content:center;
+                    font-size:21px;
+                ">
+                        ▶
+                    </div>
+
+
+                    <div>
+
+                        <div style="
+                        font-size:13px;
+                        font-weight:600;
+                        letter-spacing:1px;
+                        text-transform:uppercase;
+                        color:#ef5d8c;
+                        margin-bottom:5px;
+                    ">
+                            YouTube
+                        </div>
+
+                        <a href="https://www.youtube.com/@lizwanj" target="_blank" style="
+                        color:#555;
+                        text-decoration:none;
+                        font-size:16px;
+                    ">
+                            Liz Wanj
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- ================================================= -->
+            <!-- RIGHT: CONTACT FORM -->
+            <!-- ================================================= -->
+
+            <div style="
+            flex:1;
+            min-width:300px;
+            max-width:600px;
+            background:white;
+            padding:40px;
+            border-radius:25px;
+            box-shadow:0 12px 35px rgba(0,0,0,0.08);
+        ">
+
+
+                <div style="
+                font-size:14px;
+                font-weight:600;
+                letter-spacing:2px;
+                text-transform:uppercase;
+                color:#ef5d8c;
+                margin-bottom:10px;
+            ">
+                    Send A Message
+                </div>
+
+
+                <h2 style="
+                margin:0 0 30px;
+                font-family:'Playfair Display', serif;
+                font-size:36px;
+                color:#5b8c52;
+            ">
+                    Start a Conversation
+                </h2>
+
+
+                <form action="https://formspree.io/f/mppakern" method="POST">
+
+
+                    <!-- NAME -->
+
+                    <label style="
+                    display:block;
+                    font-size:14px;
+                    font-weight:600;
+                    color:#555;
+                    margin-bottom:8px;
+                ">
+                        Full Name
+                    </label>
+
+                    <input type="text" name="name" placeholder="Enter your name" required style="
+                        width:100%;
+                        box-sizing:border-box;
+                        padding:15px 18px;
+                        margin-bottom:20px;
+                        border:1px solid #ead5dc;
+                        border-radius:12px;
+                        outline:none;
+                        font-family:'Montserrat', sans-serif;
+                        font-size:15px;
+                        background:#fffafb;
+                    ">
+
+
+
+                    <!-- EMAIL -->
+
+                    <label style="
+                    display:block;
+                    font-size:14px;
+                    font-weight:600;
+                    color:#555;
+                    margin-bottom:8px;
+                ">
+                        Email Address
+                    </label>
+
+                    <input type="email" name="email" placeholder="Enter your email" required style="
+                        width:100%;
+                        box-sizing:border-box;
+                        padding:15px 18px;
+                        margin-bottom:20px;
+                        border:1px solid #ead5dc;
+                        border-radius:12px;
+                        outline:none;
+                        font-family:'Montserrat', sans-serif;
+                        font-size:15px;
+                        background:#fffafb;
+                    ">
+
+
+
+                    <!-- PHONE -->
+
+                    <label style="
+                    display:block;
+                    font-size:14px;
+                    font-weight:600;
+                    color:#555;
+                    margin-bottom:8px;
+                ">
+                        Phone Number
+                    </label>
+
+                    <input type="tel" name="phone" placeholder="Enter your phone number" style="
+                        width:100%;
+                        box-sizing:border-box;
+                        padding:15px 18px;
+                        margin-bottom:20px;
+                        border:1px solid #ead5dc;
+                        border-radius:12px;
+                        outline:none;
+                        font-family:'Montserrat', sans-serif;
+                        font-size:15px;
+                        background:#fffafb;
+                    ">
+
+
+
+                    <!-- SUBJECT -->
+
+                    <label style="
+                    display:block;
+                    font-size:14px;
+                    font-weight:600;
+                    color:#555;
+                    margin-bottom:8px;
+                ">
+                        Subject
+                    </label>
+
+                    <input type="text" name="subject" placeholder="What would you like to talk about?" required style="
+                        width:100%;
+                        box-sizing:border-box;
+                        padding:15px 18px;
+                        margin-bottom:20px;
+                        border:1px solid #ead5dc;
+                        border-radius:12px;
+                        outline:none;
+                        font-family:'Montserrat', sans-serif;
+                        font-size:15px;
+                        background:#fffafb;
+                    ">
+
+
+
+                    <!-- MESSAGE -->
+
+                    <label style="
+                    display:block;
+                    font-size:14px;
+                    font-weight:600;
+                    color:#555;
+                    margin-bottom:8px;
+                ">
+                        Your Message
+                    </label>
+
+                    <textarea name="message" rows="6" placeholder="Write your message here..." required style="
+                        width:100%;
+                        box-sizing:border-box;
+                        padding:15px 18px;
+                        margin-bottom:25px;
+                        border:1px solid #ead5dc;
+                        border-radius:12px;
+                        outline:none;
+                        resize:vertical;
+                        font-family:'Montserrat', sans-serif;
+                        font-size:15px;
+                        background:#fffafb;
+                    "></textarea>
+
+
+
+                    <!-- SUBMIT BUTTON -->
+
+                    <button type="submit" style="
+                        width:100%;
+                        padding:16px 25px;
+                        border:none;
+                        border-radius:30px;
+                        background:#ef5d8c;
+                        color:white;
+                        font-family:'Montserrat', sans-serif;
+                        font-size:15px;
+                        font-weight:600;
+                        letter-spacing:1px;
+                        cursor:pointer;
+                        box-shadow:0 8px 20px rgba(239,93,140,0.25);
+                    ">
+                        Send Message ♥
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ===================================================== -->
+        <!-- CLOSING MESSAGE -->
+        <!-- ===================================================== -->
+
+        <div style="
+        max-width:850px;
+        margin:70px auto 0;
+        padding:40px;
+        text-align:center;
+        background:#eef5eb;
+        border-radius:25px;
+    ">
+
+            <div style="
+            font-size:28px;
+            color:#ef5d8c;
+            margin-bottom:10px;
+        ">
+                ✦
+            </div>
+
+
+            <h3 style="
+            margin:0 0 15px;
+            font-family:'Playfair Display', serif;
+            font-size:32px;
+            color:#5b8c52;
+        ">
+                Let's Start a Conversation
+            </h3>
+
+
+            <p style="
+            margin:0 auto;
+            max-width:650px;
+            font-family:'Georgia', serif;
+            font-size:18px;
+            line-height:1.8;
+            color:#666;
+        ">
+                Whether you are looking for encouragement, interested in
+                collaborating, inviting Elizabeth to speak, or simply want
+                to connect, Naomi Talk Global would love to hear from you.
+            </p>
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- ========================================================= -->
+    <!-- RESPONSIVE STYLING -->
+    <!-- ========================================================= -->
+
+    <style>
+        @media (max-width: 768px) {
+
+            h1 {
+                font-size: 42px !important;
+            }
+
+            h2 {
+                font-size: 30px !important;
+            }
+
+            section {
+                padding: 55px 15px !important;
+            }
+
+        }
+
+        @media (max-width: 600px) {
+
+            h1 {
+                font-size: 36px !important;
+            }
+
+            h2 {
+                font-size: 28px !important;
+            }
+
+        }
+    </style>
+
+
+</body>
+
+</html>
+```
